@@ -1,28 +1,20 @@
-# Pulse Life 1.4.0
+# Pulse Life 1.5.0
 
-Русскоязычное приложение для личного трекинга тренировок, сна, питания, воды, целей и привычек. Данные сохраняются локально; при желании пользователь может войти в свой Supabase-аккаунт и вручную синхронизировать данные.
+Русскоязычный трекер тренировок, воды, сна, питания, привычек и целей.
+
+## Изменения 1.5.0
+- Ручное добавление любого объёма воды и быстрые пресеты.
+- Обновлённая типографика и более свободный интерфейс.
+- Добавлен фирменный логотип Pulse Life.
+- Динамический список упражнений, библиотека базовых упражнений и пользовательские упражнения.
+- Новый экран прогресса по упражнениям с историей и сравнением результатов.
+- Сохранена совместимость с прежним локальным хранилищем `pulse-life-data-v1`.
 
 ## Запуск
-1. Установить Node.js LTS.
-2. `npm install`
-3. `npm run dev`
-4. Для production: `npm run build`
+`npm install` → `npm run dev`
 
-## Android
-После установки Android Studio / Android SDK и JDK 21:
-- `npx cap add android` (один раз)
-- `npm run build`
-- `npx cap sync android`
-- `npx cap open android`
-
-APK можно собрать в Android Studio: Build → Build Bundle(s) / APK(s) → Build APK(s).
+## Production build
+`npm run build`
 
 ## Supabase
-Переменные находятся в `.env`. Используется только publishable/anon key, никогда не помещайте service_role key в клиентское приложение. SQL для таблицы и RLS находится в `supabase-schema.sql`. В Supabase Authentication настройте Email provider и redirect URLs под ваш домен/приложение.
-
-Синхронизация сейчас ручная. Восстановление из облака заменяет локальные данные после подтверждения. Перед сбросом данных экспортируйте резервную копию.
-
-
-## Автоматическая сборка APK
-
-См. [BUILD_ANDROID.md](BUILD_ANDROID.md): в проект добавлен GitHub Actions workflow для сборки Android APK и публикации его как artifact.
+Используются `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY`. Не добавляйте service role key в клиентское приложение.

@@ -1,34 +1,13 @@
-# Сборка Pulse Life для Android
+# Сборка Pulse Life 1.5.0 для Android
 
-В проект добавлен GitHub Actions workflow `.github/workflows/android-apk.yml`. Он автоматически устанавливает Node.js, Java 21 и Android SDK, собирает веб-часть, создаёт проект Capacitor и формирует APK.
+В корне репозитория workflow `.github/workflows/android-apk.yml` запускает npm и Capacitor из `pulselife-source-v1.5.0/app`. Для этой версии сохраните такую рабочую директорию в командах установки и сборки.
 
-## Получение APK через GitHub Actions
+## Получение APK
+1. Скопируйте содержимое папки `app` в `pulselife-source-v1.5.0/app`.
+2. В workflow укажите `working-directory: pulselife-source-v1.5.0/app` для шагов npm и Capacitor.
+3. Запустите **Build Android APK** через GitHub Actions.
+4. Скачайте artifact `Pulse-Life-debug-APK` из успешного запуска.
 
-1. Создайте пустой репозиторий GitHub и загрузите в него содержимое этой папки проекта.
-2. Откройте вкладку **Actions** репозитория и разрешите запуск workflows, если GitHub попросит.
-3. Запустите **Build Pulse Life APK** через **Run workflow** (или дождитесь сборки после push в `main`).
-4. После статуса **Success** откройте завершённый запуск и скачайте artifact **Pulse-Life-debug-APK**. Внутри будет `app-debug.apk`.
+Node.js 22, JDK 21, Android SDK Platform 35, Build Tools 35.0.0. Команды: `npm install`, `npm run build`, `npx cap add android`, `npx cap sync android`, затем `cd android && ./gradlew assembleDebug`.
 
-## Облачная синхронизация Supabase (необязательно для сборки)
-
-Чтобы облачная синхронизация работала в APK, добавьте в Settings → Secrets and variables → Actions → New repository secret:
-
-- `VITE_SUPABASE_URL` — URL проекта Supabase.
-- `VITE_SUPABASE_ANON_KEY` — publishable/anon key проекта.
-
-Без этих секретов APK всё равно соберётся и будет работать локально, но облачная синхронизация будет отключена. Никогда не добавляйте `service_role` key в приложение.
-
-## Локальная сборка
-
-Требуются Node.js 22, JDK 21, Android SDK Platform 35 и Build Tools 35.0.0:
-
-```bash
-npm install
-npm run build
-npx cap add android
-npx cap sync android
-cd android
-./gradlew assembleDebug
-```
-
-APK появится в `android/app/build/outputs/apk/debug/app-debug.apk`.
+Для облачной синхронизации добавьте GitHub Actions secrets `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY`. Никогда не помещайте `service_role` key в клиентское приложение.
